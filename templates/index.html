@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-image-container">
+        <!-- Using a high quality placeholder from Unsplash matching jewelry theme -->
+        <img src="https://images.unsplash.com/photo-1599643477873-19bd9910e52b?auto=format&fit=crop&w=1600&q=80"
+            alt="Elegant Silver Jewellery Collection" class="hero-bg">
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+        <h2 class="sub-heading">The Bridal Suite</h2>
+        <h1 class="main-heading">Timeless Silver, Modern Grace</h1>
+        <p class="hero-desc">Discover our latest collection of meticulously crafted 925 sterling silver
+            masterpieces.</p>
+        <div class="hero-ctas">
+            <a href="/category/set" class="btn btn-primary">Shop Collection</a>
+            <a href="#" class="btn btn-secondary">Explore Bridal</a>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Badges Section -->
+<section class="trust-bar">
+    <div class="trust-item">
+        <i class="ph ph-certificate"></i>
+        <span>100% Certified 925 Silver</span>
+    </div>
+    <div class="trust-item">
+        <i class="ph ph-arrow-u-up-left"></i>
+        <span>15-Day Easy Returns</span>
+    </div>
+    <div class="trust-item">
+        <i class="ph ph-truck"></i>
+        <span>Free Insured Shipping</span>
+    </div>
+    <div class="trust-item">
+        <i class="ph ph-shield-check"></i>
+        <span>Lifetime Exchange</span>
+    </div>
+</section>
+
+<!-- Shop by Category -->
+<section class="categories-section section-padding">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Explore our diverse range of silver jewelry crafted for every occasion.
+            </p>
+        </div>
+
+        <div class="categories-grid">
+            <!-- Category Card 1 -->
+            <a href="/category/earring" class="category-card">
+                <div class="category-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1629224316810-9d8805b95e76?auto=format&fit=crop&w=600&q=80"
+                        alt="Earrings">
+                </div>
+                <div class="category-info">
+                    <h3>Elegant Earrings</h3>
+                    <span class="explore-link">Explore <i class="ph ph-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <!-- Category Card 2 -->
+            <a href="/category/necklace" class="category-card">
+                <div class="category-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1599643478514-4a42048aa41d?auto=format&fit=crop&w=600&q=80"
+                        alt="Necklaces">
+                </div>
+                <div class="category-info">
+                    <h3>Statement Necklaces</h3>
+                    <span class="explore-link">Explore <i class="ph ph-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <!-- Category Card 3 -->
+            <a href="/category/ring" class="category-card">
+                <div class="category-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f66121efe?auto=format&fit=crop&w=600&q=80"
+                        alt="Rings">
+                </div>
+                <div class="category-info">
+                    <h3>Timeless Rings</h3>
+                    <span class="explore-link">Explore <i class="ph ph-arrow-right"></i></span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-section section-padding bg-light">
+    <div class="container">
+        <div class="section-header split-header">
+            <div>
+                <h2 class="section-title">Curated Bestsellers</h2>
+                <p class="section-subtitle">Our most loved designs, handpicked for you.</p>
+            </div>
+            <a href="/new-arrivals" class="view-all-link">View All Bestsellers</a>
+        </div>
+
+        <div id="product-container" class="product-grid" data-api-url="/api/products?tag=bestseller">
+            <!-- Products will be dynamically injected here by script.js -->
+        </div>
+    </div>
+</section>
+
+<!-- Story / Collection Highlight Section -->
+<section class="story-section">
+    <div class="story-grid">
+        <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80"
+                alt="Craftsmanship">
+        </div>
+        <div class="story-content">
+            <span class="story-label">Our Craftsmanship</span>
+            <h2 class="section-title">The Art of Pure Silver</h2>
+            <p class="story-text">Every piece at Chandiwaale is a testament to generations of artisanal
+                expertise. We combine traditional techniques with modern aesthetics to create jewelry that
+                speaks to your soul. Our commitment to 925 purity ensures that your moments are celebrated with
+                genuine, lasting elegance.</p>
+            <a href="#" class="btn btn-outline">Read Our Story</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

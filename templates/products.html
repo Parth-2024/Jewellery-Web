@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header"
+    style="background-color: var(--bg-cream); padding: 60px 0; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.05);">
+    <div class="container">
+        <h1 class="main-heading" style="color: var(--charcoal-black); font-size: 3rem; margin-bottom: 8px;">{{ title }}
+        </h1>
+        <p class="section-subtitle">{{ description }}</p>
+    </div>
+</section>
+
+<!-- Products Grid -->
+<section class="featured-section section-padding">
+    <div class="container">
+        <div id="product-container" class="product-grid" data-api-url="{{ api_url }}">
+            <!-- Products will be dynamically injected here by script.js based on the data-api-url -->
+        </div>
+    </div>
+</section>
+{% endblock %}

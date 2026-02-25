@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-header"
+    style="background-color: var(--bg-cream); padding: 60px 0; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.05);">
+    <div class="container">
+        <h1 class="main-heading" style="color: var(--charcoal-black); font-size: 3rem; margin-bottom: 8px;">My Account
+        </h1>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 3fr; gap: 48px;">
+            <!-- Sidebar -->
+            <div style="border-right: 1px solid #eee; padding-right: 24px;">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 40px;">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--gold-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-family: var(--font-heading);">
+                        JD
+                    </div>
+                    <div>
+                        <h3 style="font-family: var(--font-body); font-size: 1.1rem;">John Doe</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Member since 2026</p>
+                    </div>
+                </div>
+
+                <ul style="display: flex; flex-direction: column; gap: 16px;">
+                    <li><a href="#" style="color: var(--gold-primary); font-weight: 500;">Profile Details</a></li>
+                    <li><a href="#" style="color: var(--text-secondary);">Order History</a></li>
+                    <li><a href="#" style="color: var(--text-secondary);">Saved Addresses</a></li>
+                    <li><a href="#" style="color: var(--text-secondary);">Wishlist</a></li>
+                    <li><a href="#" style="color: var(--text-secondary);">Sign Out</a></li>
+                </ul>
+            </div>
+
+            <!-- Content -->
+            <div>
+                <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 32px;">Personal
+                    Information</h2>
+                <form style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 600px;">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label style="font-size: 0.9rem; color: var(--text-secondary); text-transform: uppercase;">First
+                            Name</label>
+                        <input type="text" value="John" style="padding: 12px; border: 1px solid #ddd; outline: none;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label style="font-size: 0.9rem; color: var(--text-secondary); text-transform: uppercase;">Last
+                            Name</label>
+                        <input type="text" value="Doe" style="padding: 12px; border: 1px solid #ddd; outline: none;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px; grid-column: span 2;">
+                        <label style="font-size: 0.9rem; color: var(--text-secondary); text-transform: uppercase;">Email
+                            Address</label>
+                        <input type="email" value="john@example.com"
+                            style="padding: 12px; border: 1px solid #ddd; outline: none;">
+                    </div>
+                    <div style="grid-column: span 2; margin-top: 16px;">
+                        <button type="button" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

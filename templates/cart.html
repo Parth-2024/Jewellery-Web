@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-header"
+    style="background-color: var(--bg-cream); padding: 40px 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+    <div class="container">
+        <h1 style="font-size: 2.5rem; color: var(--charcoal-black);">Shopping Cart</h1>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        {% if cart_items %}
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;">
+            <div class="cart-items" style="display: flex; flex-direction: column; gap: 24px;">
+                {% for item in cart_items %}
+                <div class="cart-item"
+                    style="display: flex; gap: 24px; border: 1px solid #eee; padding: 24px; background: white;">
+                    <img src="{{ item.product.image }}" alt="{{ item.product.title }}"
+                        style="width: 150px; height: 150px; object-fit: cover; background: var(--bg-light-gray);">
+                    <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3
+                            style="font-family: var(--font-body); font-weight: 500; font-size: 1.2rem; margin-bottom: 8px;">
+                            {{ item.product.title }}</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">{{ item.product.metal }}</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 600;">{{
+                                item.product.current_price }}</span>
+                            <span>Qty: {{ item.quantity }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="cart-summary"
+                style="background: var(--bg-cream); padding: 32px; border: 1px solid #eee; height: fit-content;">
+                <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 24px;">Order Summary</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                    <span>Subtotal</span>
+                    <span style="font-weight: 600;">₹{{ total }}</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #ddd;">
+                    <span>Shipping</span>
+                    <span style="color: var(--accent-emerald);">Free</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 32px;">
+                    <span style="font-size: 1.2rem; font-weight: 500;">Total</span>
+                    <span style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;">₹{{ total
+                        }}</span>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">Proceed to Secure Checkout</button>
+            </div>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 80px 0;">
+            <i class="ph ph-shopping-bag" style="font-size: 4rem; color: var(--text-light); margin-bottom: 24px;"></i>
+            <h2 style="margin-bottom: 16px;">Your cart is empty</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 32px;">Discover our handcrafted collections to fill
+                it with elegance.</p>
+            <a href="/new-arrivals" class="btn btn-primary">Start Shopping</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

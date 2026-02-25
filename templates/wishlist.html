@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-header"
+    style="background-color: var(--bg-cream); padding: 40px 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+    <div class="container">
+        <h1 style="font-size: 2.5rem; color: var(--charcoal-black);">My Wishlist</h1>
+        <p class="section-subtitle">Your personally curated collection of silver elegance.</p>
+    </div>
+</section>
+
+<section class="featured-section section-padding">
+    <div class="container">
+        {% if products %}
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image-container">
+                    {% if product.badges %}
+                    <div class="product-badges">
+                        {% for b in product.badges %}
+                        {% set badgeClass = 'badge-bestseller' if b|lower == 'bestseller' else 'badge-new' %}
+                        <span class="badge {{ badgeClass }}">{{ b }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Pre-filled heart for wishlist items -->
+                    <button class="wishlist-btn" aria-label="Remove from wishlist" data-id="{{ product.id }}">
+                        <i class="ph ph-heart-fill" style="color: var(--accent-ruby);"></i>
+                    </button>
+
+                    <img src="{{ product.image }}" alt="{{ product.title }}" class="product-img">
+                    <div class="quick-view-overlay">
+                        <button class="btn btn-quickview">Quick View</button>
+                    </div>
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">{{ product.title }}</h3>
+                    <div class="product-price-row">
+                        <span class="current-price">{{ product.current_price }}</span>
+                        {% if product.original_price %}
+                        <span class="original-price">{{ product.original_price }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="product-metal">{{ product.metal }}</p>
+                    <button class="btn btn-primary add-to-cart-full" data-id="{{ product.id }}">Move to Cart</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 60px 0;">
+            <i class="ph ph-heart-break" style="font-size: 4rem; color: var(--text-light); margin-bottom: 24px;"></i>
+            <h2 style="margin-bottom: 16px;">Your wishlist is waiting</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 32px;">Save your favorite pieces here to easily find
+                them later or share hints with loved ones.</p>
+            <a href="/new-arrivals" class="btn btn-primary">Discover New Arrivals</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
